@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Delivery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .menu button {
+            width: 200px;
+            padding: 10px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: #fff;
+            cursor: pointer;
+        }
+        .menu button:hover {
+            background-color: #3e8e41;
+        }
+        .order-form {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Online Food Delivery</h1>
+        <div class="menu">
+            <button onclick="showMenu(0)">Jollibee</button>
+            <button onclick="showMenu(1)">Macdo</button>
+            <button onclick="showMenu(2)">Mang Inasal</button>
+            <button onclick="showMenu(3)">Chowking</button>
+        </div>
+        <div id="jollibee-menu" class="order-form">
+            <h2>Jollibee Menu</h2>
+            <p>C1. Chickenjoy - ₱99</p>
+            <p>C2. Spaghetti - ₱120</p>
+            <p>C3. Sunday - ₱25</p>
+            <form id="jollibee-form">
+                <label for="jollibee-choice">Choose an option:</label>
+                <select id="jollibee-choice" name="choice">
+                    <option value="1">C1. Chickenjoy</option>
+                    <option value="2">C2. Spaghetti</option>
+                    <option value="3">C3. Sunday</option>
+                </select>
+                <button type="button" onclick="placeOrder('jollibee')">Add to Cart</button>
+            </form>
+        </div>
+        <div id="macdo-menu" class="order-form">
+            <h2>Macdo Menu</h2>
+            <p>M1. Big Mac Meal - ₱271</p>
+            <p>M2. Quarter Pounder with Cheese Meal - ₱271</p>
+            <p>M3. McSpicy Meal - ₱161</p>
+            <form id="macdo-form">
+                <label for="macdo-choice">Choose an option:</label>
+                <select id="macdo-choice" name="choice">
+                    <option value="1">M1. Big Mac Meal</option>
+                    <option value="2">M2. Quarter Pounder with Cheese Meal</option>
+                    <option value="3">M3. McSpicy Meal</option>
+                </select>
+                <button type="button" onclick="placeOrder('macdo')">Add to Cart</button>
+            </form>
+        </div>
+        <!-- Add more menus and forms for other restaurants -->
+        <button type="button" onclick="checkout()">Checkout</button>
+        <p id="total"></p>
+    </div>
+
+    <script>
+        let total = 0;
+        function showMenu(restaurant) {
+            // Hide all menus
+            document.getElementById('jollibee-menu').style.display = 'none';
+            document.getElementById('macdo-menu').style.display = 'none';
+            // Show the selected menu
+            if (restaurant === 0) {
+                document.getElementById('jollibee-menu').style.display = 'block';
+            } else if (restaurant === 1) {
+                document.getElementById('macdo-menu').style.display = 'block';
+            }
+        }
+
+        function placeOrder(restaurant) {
+            // Get the selected option and calculate the price
+            let price = 0;
+            if (restaurant === 'jollibee') {
+                let choice = document.getElementById('jollibee-choice').value;
+                if (choice === '1') {
+                    price = 99;
+                } else if (choice === '2') {
+                    price = 120;
+                } else if (choice === '3') {
+                    price = 25;
+                }
+            } else if (restaurant === 'macdo') {
+                let choice = document.getElementById('macdo-choice').value;
+                if (choice === '1') {
+                    price = 271;
+                } else if (choice === '2') {
+                    price = 271;
+                } else if (choice === '3') {
+                    price = 161;
+                }
+            }
+
+            // Add the price to the total
+            total += price;
+            document.getElementById('total').innerHTML = `Total: ₱${total}`;
+        }
+
+        function checkout() {
+            // Display the total and ask for confirmation
+            alert(`Total: ₱${total}. Proceed to checkout?`);
+        }
+    </script>
+</body>
+</html>
